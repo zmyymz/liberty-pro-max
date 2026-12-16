@@ -1,0 +1,32 @@
+diff --git a/src/launcher_options.h b/src/launcher_options.h
+index 3df3633..b4e0bc1 100644
+--- a/src/launcher_options.h
++++ b/src/launcher_options.h
+@@ -63,15 +63,15 @@ NSString* const kSystemLanguageKey = @"SystemLanguage";
+ // The Mac, iPhone and iPad launchers' explicit choice; absent in older versions.
+ NSString* const kGameLanguageKey = @"GameLanguage";
+ inline NSArray<NSString*>* LauncherLanguageTitles() {
+-  return @[ @"Same as the system", @"English", @"French", @"German", @"Italian", @"Spanish", @"Russian" ];
++  return @[ @"Same as the system", @"English", @"French", @"German", @"Italian", @"Spanish", @"Russian", @"简体中文" ];
+ }
+ inline NSString* LauncherLanguageCode(NSInteger index) {
+-  return @[ @"system", @"en", @"fr", @"de", @"it", @"es", @"ru" ][std::clamp<NSInteger>(index, 0, 6)];
++  return @[ @"system", @"en", @"fr", @"de", @"it", @"es", @"ru", @"zh-Hans" ][std::clamp<NSInteger>(index, 0, 7)];
+ }
+ inline NSInteger LauncherLanguageIndex(NSUserDefaults* d) {
+   id saved = [d objectForKey:kGameLanguageKey];
+   if (!saved) return [d boolForKey:kSystemLanguageKey] ? 0 : 1;
+-  for (NSInteger i = 0; i < 7; ++i)
++  for (NSInteger i = 0; i < 8; ++i)
+     if ([LauncherLanguageCode(i) isEqual:saved]) return i;
+   return 0;
+ }
+@@ -87,7 +87,7 @@ inline void ApplyLauncherLanguage(NSUserDefaults* d) {
+     setenv("GTAIV_SYSTEM_LANGUAGE", "1", 1);
+     return;
+   }
+-  static const char* const ids[] = {"", "0x0409", "0x040C", "0x0407", "0x0410", "0x0C0A", "0x0419"};
++  static const char* const ids[] = {"", "0x0409", "0x040C", "0x0407", "0x0410", "0x0C0A", "0x0419", "0x0804"};
+   setenv("GTAIV_LANG_ID", ids[index], 1);
+   setenv("GTAIV_SYSTEM_LANGUAGE", "0", 1);
+   setenv("GTAIV_LAUNCHER_LANGUAGE", "1", 1);
